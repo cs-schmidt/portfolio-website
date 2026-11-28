@@ -1,21 +1,6 @@
 {
-  "description": "The codebase for my personal portfolio website.",
-  "author": {
-    "name": "Ethan Schmidt",
-    "email": "ebs.euler@gmail.com",
-    "url": "https://github.com/cs-schmidt"
-  },
-  "bugs": {
-    "url": "https://github.com/cs-schmidt/portfolio-website/issues"
-  },
-  "homepage": "https://github.com/cs-schmidt/portfolio-website#readme",
-  "license": "MIT",
   "private": true,
   "type": "module",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cs-schmidt/portfolio-website.git"
-  },
   "scripts": {
     "build:prod": "cross-env NODE_ENV=production webpack build --config webpack.common.cjs",
     "build:dev": "cross-env NODE_ENV=development webpack serve --config webpack.common.cjs",
