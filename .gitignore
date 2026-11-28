@@ -1,7 +1,12 @@
-# Node ignores.
-**/node_modules/*
+# Dependencies
+node_modules/
 
-# Build ignores.
-public/
+# Builds
+dist/
+
+# Firebase
 .firebase/
 firebase-debug.log
+
+# Other
+.temp/

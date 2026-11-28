@@ -1,10 +1,12 @@
-# Lint-Staged Configuration
+# NOTE: In lint-staged '*' will also match hidden files (dot prefixes).
 
-# NOTE: Set the `--concurrent` flag to `false` for lint-staged; avoids race conditions.
-# NOTE: Commands below match both hidden and non-hidden files in the staging area.
+'*.{js,mjs,cjs,jsx}':
+  - eslint --fix
+  - prettier --ignore-unknown .lintignore --fix
 
-# Applies specified commands (values) to matched files (keys) in the git staging
-# area.
-'?(.)*.([cm]js|js?(x))': 'eslint --fix' # lints all staged js-type files
-'?(.)*.?(s)css': 'stylelint --fix' # lints all staged css and scss files
-'?(.)*': 'prettier --ignore-unknown --write' # formats all prettier-supported staged files
+'*.{scss,css}':
+  - stylelint --ignore-path .lintignore --fix
+  - prettier --ignore-path .lintignore --write
+
+'!(*.{js,mjs,cjs,jsx,scss,css})':
+  - prettier --ignore-path .lintignore --ignore-unknown --write
