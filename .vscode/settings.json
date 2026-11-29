@@ -1,0 +1,6 @@
+{
+  // VS Code's built-in style validators ignore the Stylelint config, flagging valid code
+  // (e.g. @import-normalize). Rely on Stylelint only.
+  "css.validate": false,
+  "scss.validate": false
+}

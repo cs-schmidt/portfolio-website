@@ -1,11 +1,14 @@
 {
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.0"
+  },
   "scripts": {
-    "build:prod": "cross-env NODE_ENV=production webpack build --config webpack.common.cjs",
-    "build:dev": "cross-env NODE_ENV=development webpack serve --config webpack.common.cjs",
-    "build:deploy": "cross-env NODE_ENV=deployment webpack build --config webpack.common.cjs",
-    "build:analyzer": "webpack-bundle-analyzer --port='auto' public/.info/bundle-stats.json public/",
+    "deploy": "npm run build && firebase deploy",
+    "build": "webpack --mode production",
+    "build:dev": "webpack serve --mode development",
+    "build:stats": "webpack-bundle-analyzer reports/bundle-stats.json dist/",
     "lint:js": "eslint",
     "lint:css": "stylelint \"**.*{css,scss}\" --ignore-path .lintignore --aei",
     "lint:fmt": "prettier --ignore-path .lintignore --ignore-unknown --write .",
@@ -23,9 +26,7 @@
     "@eslint/js": "^9.39.5",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.10",
     "babel-loader": "^8.3.0",
-    "compression-webpack-plugin": "^10.0.0",
     "copy-webpack-plugin": "^11.0.0",
-    "cross-env": "^7.0.3",
     "css-loader": "^6.7.2",
     "cssnano": "^5.1.14",
     "eslint": "^9.39.5",
@@ -47,6 +48,7 @@
     "react-refresh": "^0.14.0",
     "sass": "^1.56.1",
     "sass-loader": "^10.4.1",
+    "style-loader": "^4.0.0",
     "stylelint": "^14.15.0",
     "stylelint-config-prettier": "^9.0.4",
     "stylelint-config-recess-order": "^3.0.0",
@@ -54,8 +56,7 @@
     "webpack": "^5.75.0",
     "webpack-bundle-analyzer": "^4.7.0",
     "webpack-cli": "^5.0.0",
-    "webpack-dev-server": "^4.11.1",
-    "webpack-merge": "^5.8.0"
+    "webpack-dev-server": "^4.11.1"
   },
   "dependencies": {
     "@babel/runtime": "^7.20.6",
