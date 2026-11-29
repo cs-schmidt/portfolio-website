@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { includeIgnoreFile } from '@eslint/compat';
+import { includeIgnoreFile } from '@eslint/config-helpers';
 import { defineConfig } from 'eslint/config';
 import {
   configs as airbnbConfigs,
@@ -28,7 +28,32 @@ const jsxConfig = defineConfig([
   airbnbPlugins.react,
   airbnbPlugins.reactHooks,
   airbnbPlugins.reactA11y,
-  ...airbnbConfigs.react.recommended
+  ...airbnbConfigs.react.recommended,
+  {
+    name: 'react-three/overrides',
+    rules: {
+      'react/no-unknown-property': [
+        'error',
+        {
+          ignore: [
+            'args',
+            'attach',
+            'object',
+            'dispose',
+            'geometry',
+            'material',
+            'position',
+            'rotation',
+            'scale',
+            'intensity',
+            'vertexShader',
+            'fragmentShader',
+            'uniforms'
+          ]
+        }
+      ]
+    }
+  }
 ]);
 
 const prettierConfig = defineConfig([
@@ -87,10 +112,7 @@ export default defineConfig([
       globals: globals.node
     },
     rules: {
-      'import-x/no-extraneous-dependencies': [
-        'error',
-        { devDependencies: true }
-      ]
+      'import-x/no-extraneous-dependencies': ['error', { devDependencies: true }]
     }
   },
 

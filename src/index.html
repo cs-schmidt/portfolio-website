@@ -1,34 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-CA">
   <head>
-    <title>Ethan Schmidt - Web development and Software Engineering</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ethan Schmidt | Web Development & Software Engineering</title>
     <meta
       name="description"
-      content="I'm a front-end and full-stack software developer based out of Calgary, Alberta; specializing in core web technologies and the MERN stack."
+      content="Web developer with a mathematical sciences background in Calgary, AB. I 
+      build clean, responsive, and performant web applications across the full stack."
     />
-    <meta charset="utf-8" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://cs-schmidt.dev/" />
+
+    <!-- Open Graph tags -->
+    <meta property="og:type" content="website" />
     <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=1"
+      property="og:title"
+      content="Ethan Schmidt | Web Development & Software Engineering"
     />
-    <link
-      rel="icon"
-      href="<%= require('./assets/favicon.ico') %>"
-      sizes="any"
+    <meta
+      property="og:description"
+      content="Web developer with a mathematical sciences background in Calgary, AB. I 
+      build clean, responsive, and performant web applications across the full stack."
     />
-    <link
-      rel="icon"
-      href="<%= require('./assets/favicon.svg') %>"
-      type="image/svg+xml"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="<%= require('./assets/apple-touch-icon.png') %>"
-    />
-    <meta name="theme-color" content="#000000" />
+    <meta property="og:url" content="https://cs-schmidt.dev/" />
+    <!-- TODO: Add proper path for open graph image. -->
+    <meta property="og:image" content="https://cs-schmidt.dev/" />
+    <!-- TODO: Add proper image alt for open graph image. -->
+    <meta property="og:image:alt" content="Image of portfolio website." />
+
+    <!-- Icons -->
+    <link rel="icon" href="<%= require('./assets/favicon.ico') %>" sizes="any" />
+    <link rel="icon" href="<%= require('./assets/favicon.svg') %>" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="<%= require('./assets/apple-touch-icon.png') %>" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to use this website.</noscript>
-    <div id="root" />
+    <noscript>JavaScript must be enabled to use this website.</noscript>
+    <div id="root"></div>
   </body>
 </html>
