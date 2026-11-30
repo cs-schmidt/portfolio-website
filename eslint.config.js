@@ -21,7 +21,12 @@ const lintedPaths = {
 const jsConfig = defineConfig([
   airbnbPlugins.stylistic,
   airbnbPlugins.importX,
-  ...airbnbConfigs.base.recommended
+  ...airbnbConfigs.base.recommended,
+  {
+    rules: {
+      'no-use-before-define': ['error', { functions: false }]
+    }
+  }
 ]);
 
 const jsxConfig = defineConfig([
