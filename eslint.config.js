@@ -1,126 +1,85 @@
 import path from 'node:path';
-
 import { includeIgnoreFile } from '@eslint/config-helpers';
+
+// TODO: Add @eslint/eslintrc as a devDependency and strip this comment.
+/* eslint import-x/no-extraneous-dependencies: ["off"] */
+// import { FlatCompat } from '@eslint/eslintrc';
+
 import { defineConfig } from 'eslint/config';
 import {
   configs as airbnbConfigs,
   plugins as airbnbPlugins
 } from 'eslint-config-airbnb-extended';
-import { rules as prettierConfigRules } from 'eslint-config-prettier';
-import prettierPlugin from 'eslint-plugin-prettier';
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 
+// const legacyAdapter = new FlatCompat({ baseDirectory: import.meta.dirname });
 const ignoreFilePath = path.join(import.meta.dirname, '.lintignore');
-
-const lintedPaths = {
+const lintingTargets = {
   config: '*.{js,mjs,cjs}',
   sourceJs: 'src/**/*.{js,mjs,cjs}',
   sourceJsx: 'src/**/*.jsx'
 };
 
-const jsConfig = defineConfig([
+const jsOnlyConfig = defineConfig([
   airbnbPlugins.stylistic,
   airbnbPlugins.importX,
-  ...airbnbConfigs.base.recommended,
-  {
-    rules: {
-      'no-use-before-define': ['error', { functions: false }]
-    }
-  }
+  ...airbnbConfigs.base.recommended
 ]);
 
-const jsxConfig = defineConfig([
+const jsxOnlyConfig = defineConfig([
   airbnbPlugins.react,
   airbnbPlugins.reactHooks,
   airbnbPlugins.reactA11y,
   ...airbnbConfigs.react.recommended,
-  {
-    name: 'react-three/overrides',
-    rules: {
-      'react/no-unknown-property': [
-        'error',
-        {
-          ignore: [
-            'args',
-            'attach',
-            'object',
-            'dispose',
-            'geometry',
-            'material',
-            'position',
-            'rotation',
-            'scale',
-            'intensity',
-            'vertexShader',
-            'fragmentShader',
-            'uniforms'
-          ]
-        }
-      ]
-    }
-  }
-]);
-
-const prettierConfig = defineConfig([
-  // Registers `eslint-plugin-prettier` so Prettier can run as an ESLint rule
-  {
-    name: 'prettier/plugin/config',
-    plugins: {
-      prettier: prettierPlugin
-    }
-  },
-  // Disables rules that conflict with Prettier and runs Prettier as a rule
-  {
-    name: 'prettier/config',
-    rules: {
-      ...prettierConfigRules,
-      'prettier/prettier': 'error'
-    }
-  }
+  // ...legacyAdapter.extends('plugin:@react-three/recommended'),
+  {}
 ]);
 
 export default defineConfig([
   includeIgnoreFile(ignoreFilePath),
 
-  // Global options
+  // Global
   {
-    files: Object.values(lintedPaths),
-    extends: [jsConfig],
+    files: Object.values(lintingTargets),
+    extends: [jsOnlyConfig],
     languageOptions: {
-      parserOptions: {
-        ecmaVersion: 'latest'
-      }
-    }
-  },
-
-  // Source options
-  {
-    files: [lintedPaths.sourceJs, lintedPaths.sourceJsx],
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.node
-      }
-    }
-  },
-
-  // Source JSX options
-  {
-    files: [lintedPaths.sourceJsx],
-    extends: [jsxConfig]
-  },
-
-  // Config file options
-  {
-    files: [lintedPaths.config],
-    languageOptions: {
-      globals: globals.node
+      // Overrides Airbnb's old ecmaVersion from the base recommended config.
+      ecmaVersion: 'latest',
+      parserOptions: { ecmaVersion: 'latest' }
     },
+    rules: {
+      'no-use-before-define': ['error', { functions: false }]
+    }
+  },
+
+  // Config
+  {
+    files: [lintingTargets.config],
+    languageOptions: { globals: globals.node },
     rules: {
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: true }]
     }
   },
 
-  // Prettier overrides (must be last)
-  ...prettierConfig
+  // Source (general)
+  {
+    files: [lintingTargets.sourceJs, lintingTargets.sourceJsx],
+    languageOptions: { globals: globals.browser }
+  },
+
+  // Source (jsx-specfic)
+  {
+    files: [lintingTargets.sourceJsx],
+    extends: [jsxOnlyConfig],
+    rules: {
+      'react/no-unknown-property': ['off']
+    }
+  },
+
+  // Prettier (must be last)
+  {
+    files: Object.values(lintingTargets),
+    extends: [eslintPluginPrettierRecommended]
+  }
 ]);
