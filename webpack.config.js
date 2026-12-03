@@ -9,27 +9,24 @@ import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
 
 const rootDir = import.meta.dirname;
 
-export default (_, argv) => {
-  const isProd = argv.mode === 'production';
+export default (_, { mode }) => {
+  const isProd = mode === 'production';
 
   return {
     context: rootDir,
     entry: './src/index.jsx',
     output: {
       path: path.join(rootDir, 'dist/'),
+      publicPath: '/',
       filename: isProd ? '[name].[contenthash].bundle.js' : '[name].bundle.js',
-      chunkFilename: isProd
-        ? '[name].[contenthash].bundle.js'
-        : '[name].bundle.js',
+      chunkFilename: isProd ? '[name].[contenthash].chunk.js' : '[name].chunk.js',
       clean: true
     },
-    mode: argv.mode,
+    mode,
     target: 'browserslist',
     devtool: isProd ? 'source-map' : 'eval-source-map',
     devServer: { open: true },
-    resolve: {
-      extensions: ['.js', '.mjs', '.cjs', '.jsx']
-    },
+    resolve: { extensions: ['.js', '.mjs', '.cjs', '.jsx'] },
     module: {
       rules: [
         // JS/JSX rule
@@ -41,7 +38,14 @@ export default (_, argv) => {
             options: {
               presets: [
                 ['@babel/preset-env', { useBuiltIns: 'usage', corejs: '3.26' }],
-                ['@babel/preset-react', { development: !isProd }]
+                [
+                  '@babel/preset-react',
+                  {
+                    // Compile JSX without requiring `import React` in every file
+                    runtime: 'automatic',
+                    development: !isProd
+                  }
+                ]
               ],
               plugins: [
                 '@babel/plugin-transform-runtime',
@@ -50,7 +54,7 @@ export default (_, argv) => {
             }
           }
         },
-        // Styles rule
+        // Stylesheet rule
         {
           test: /\.(?:s[ac]|c)ss$/i,
           use: [
@@ -78,19 +82,15 @@ export default (_, argv) => {
         },
         // Image rule
         {
-          test: /\.(?:avif|webp|png|jpe?g|svg|ico)$/i,
+          test: /\.(?:avif|webp|png|jpe?g|svg)$/i,
           type: 'asset',
-          generator: {
-            filename: 'images/[name].[contenthash][ext]'
-          }
+          generator: { filename: 'images/[name].[contenthash][ext]' }
         },
         // Font rule
         {
           test: /\.(?:woff2?|ttf|otf)$/i,
           type: 'asset',
-          generator: {
-            filename: 'fonts/[name].[contenthash][ext]'
-          }
+          generator: { filename: 'fonts/[name].[contenthash][ext]' }
         }
       ]
     },
@@ -100,17 +100,13 @@ export default (_, argv) => {
         template: path.join(rootDir, 'src/index.html')
       }),
       new MiniCssExtractPlugin({
-        filename: isProd
-          ? '[name].[contenthash].bundle.css'
-          : '[name].bundle.css',
-        chunkFilename: isProd
-          ? '[name].[contenthash].bundle.css'
-          : '[name].bundle.css'
+        filename: isProd ? '[name].[contenthash].bundle.css' : '[name].bundle.css',
+        chunkFilename: isProd ? '[name].[contenthash].chunk.css' : '[name].chunk.css'
       }),
+      new CopyPlugin({ patterns: [{ from: 'public/' }] }),
       ...(isProd
         ? [
             new ProgressBarPlugin(),
-            new CopyPlugin({ patterns: [{ from: 'robots.txt' }] }),
             new BundleAnalyzerPlugin({
               analyzerMode: 'disabled',
               generateStatsFile: true,
