@@ -1,4 +1,5 @@
 import path from 'node:path';
+
 import { includeIgnoreFile } from '@eslint/config-helpers';
 import { FlatCompat } from '@eslint/eslintrc';
 import { defineConfig } from 'eslint/config';
@@ -7,6 +8,7 @@ import {
   plugins as airbnbPlugins
 } from 'eslint-config-airbnb-extended';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import eslintPluginReact from 'eslint-plugin-react';
 import globals from 'globals';
 
 const legacyAdapter = new FlatCompat({ baseDirectory: import.meta.dirname });
@@ -29,7 +31,7 @@ const jsxOnlyConfig = defineConfig([
   airbnbPlugins.reactA11y,
   ...airbnbConfigs.react.recommended,
   ...legacyAdapter.extends('plugin:@react-three/recommended'),
-  {}
+  eslintPluginReact.configs.flat['jsx-runtime']
 ]);
 
 export default defineConfig([
@@ -64,7 +66,7 @@ export default defineConfig([
     languageOptions: { globals: globals.browser }
   },
 
-  // Source (jsx-specfic)
+  // Source (jsx-specific)
   {
     files: [lintingTargets.sourceJsx],
     extends: [jsxOnlyConfig],

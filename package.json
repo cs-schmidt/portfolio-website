@@ -37,6 +37,7 @@
     "eslint-config-airbnb-extended": "^3.3.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react": "^7.37.5",
     "firebase-tools": "^13.35.1",
     "globals": "^17.14.0",
     "html-webpack-plugin": "^5.5.0",
