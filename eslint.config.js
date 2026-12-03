@@ -1,10 +1,6 @@
 import path from 'node:path';
 import { includeIgnoreFile } from '@eslint/config-helpers';
-
-// TODO: Add @eslint/eslintrc as a devDependency and strip this comment.
-/* eslint import-x/no-extraneous-dependencies: ["off"] */
-// import { FlatCompat } from '@eslint/eslintrc';
-
+import { FlatCompat } from '@eslint/eslintrc';
 import { defineConfig } from 'eslint/config';
 import {
   configs as airbnbConfigs,
@@ -13,7 +9,7 @@ import {
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 
-// const legacyAdapter = new FlatCompat({ baseDirectory: import.meta.dirname });
+const legacyAdapter = new FlatCompat({ baseDirectory: import.meta.dirname });
 const ignoreFilePath = path.join(import.meta.dirname, '.lintignore');
 const lintingTargets = {
   config: '*.{js,mjs,cjs}',
@@ -32,7 +28,7 @@ const jsxOnlyConfig = defineConfig([
   airbnbPlugins.reactHooks,
   airbnbPlugins.reactA11y,
   ...airbnbConfigs.react.recommended,
-  // ...legacyAdapter.extends('plugin:@react-three/recommended'),
+  ...legacyAdapter.extends('plugin:@react-three/recommended'),
   {}
 ]);
 
