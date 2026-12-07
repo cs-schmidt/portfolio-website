@@ -1,0 +1,41 @@
+@use 'sass:map';
+
+$layout-config-by-name: (
+  'xs': (
+    'columns': 4,
+    'gutter': 16px,
+    'margin': 16px,
+    'min-width': 0px
+  ),
+  'sm': (
+    'columns': 8,
+    'gutter': 24px,
+    'margin': 24px,
+    'min-width': 600px
+  ),
+  'md': (
+    'columns': 12,
+    'gutter': 32px,
+    'margin': 32px,
+    'min-width': 905px
+  ),
+  'lg': (
+    'columns': 12,
+    'gutter': 32px,
+    'margin': 32px,
+    'min-width': 1240
+  )
+);
+
+@mixin respond-to($name) {
+  $min-width: map.get($layout-config-by-name, $name, 'min-width');
+
+  @if $min-width {
+    @media (width >= #{$min-width}) {
+      @content;
+    }
+  } @else {
+    @error "Unknown layout class `#{$name}` passed to respond-to(). " 
+         + "Expected one of: #{map.keys($layout-config-by-name)}.";
+  }
+}

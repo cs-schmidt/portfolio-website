@@ -3,17 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+
     <title>Ethan Schmidt | Web Development & Software Engineering</title>
     <meta
       name="description"
       content="Web developer with a mathematical sciences background in Calgary, AB. I 
       build clean, responsive, and performant web applications across the full stack."
     />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://cs-schmidt.dev/" />
 
-    <!-- Open Graph tags -->
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content="https://cs-schmidt.dev/" />
     <meta
       property="og:title"
       content="Ethan Schmidt | Web Development & Software Engineering"
@@ -23,16 +31,36 @@
       content="Web developer with a mathematical sciences background in Calgary, AB. I 
       build clean, responsive, and performant web applications across the full stack."
     />
-    <meta property="og:url" content="https://cs-schmidt.dev/" />
-    <!-- TODO: Add proper path for open graph image. -->
-    <meta property="og:image" content="https://cs-schmidt.dev/" />
+    <!-- TODO: Add proper path/url for open graph image. -->
+    <meta property="og:image" content="" />
+    <!-- 
+        TODO: Add proper og image width and height so cards can be rendered at the proper
+              size before fetching the image. 
+    -->
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <!-- TODO: Add proper image alt for open graph image. -->
     <meta property="og:image:alt" content="Image of portfolio website." />
 
-    <!-- Icons -->
-    <link rel="icon" href="<%= require('./assets/favicon.ico') %>" sizes="any" />
-    <link rel="icon" href="<%= require('./assets/favicon.svg') %>" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="<%= require('./assets/apple-touch-icon.png') %>" />
+    <!-- JSON-LD: Person entity -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ethan Schmidt",
+        "url": "https://cs-schmidt.dev/",
+        "jobTitle": "Full-Stack Web Developer",
+        "description": "Web developer with a mathematical sciences background in Calgary, AB."
+        "knowsAbout": ["Web development", "Software engineering", "Mathematics"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Calgary",
+          "addressRegion": "AB",
+          "addressCountry": "CA"
+        },
+        "sameAs": ["https://github.com/cs-schmidt"]
+      }
+    </script>
   </head>
   <body>
     <noscript>JavaScript must be enabled to use this website.</noscript>

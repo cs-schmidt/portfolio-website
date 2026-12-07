@@ -1,33 +1,76 @@
-/* ==========================================================================
-   App Styles
-   ========================================================================== */
+@use 'sass:map';
+@use './styles/variables' as vars;
 
-/** 
- * Global styling
- *
- * Contains global-level styling that applies across the entire application. 
- * Many of the custom properties used in other style files are established here.
- *
- */
-
-@use '_vars' as v;
-@import 'fonts';
+@import-normalize;
 
 :root {
-  /* Page-wide variables. */
-  --page-margin: 16px;
-  --page-width: auto;
-  --page-gutter: 16px;
-  --page-columns: 4;
+  /** Grayscale boundaries */
+  --gs-l-min: 0.1913;
+  --gs-l-max: 0.9638;
+  --gs-l-gap: calc(var(--gs-l-max) - var(--gs-l-min));
+  --gs-floor: oklch(var(--gs-l-min) 0 0deg);
 
-  $total-page-margin: calc(2 * var(--page-margin));
-  $total-page-gutters: calc((var(--page-columns) - 1) * var(--page-gutter));
-  $total-page-columns: calc(100vw - $total-page-margin - $total-page-gutters);
+  /** Grayscale Palette */
+  --color-base-00: oklch(from var(--gs-floor) calc(l + 0 * var(--gs-l-gap)) c h);
+  --color-base-05: oklch(from var(--gs-floor) calc(l + 0.05 * var(--gs-l-gap)) c h);
+  --color-base-10: oklch(from var(--gs-floor) calc(l + 0.1 * var(--gs-l-gap)) c h);
+  --color-base-15: oklch(from var(--gs-floor) calc(l + 0.15 * var(--gs-l-gap)) c h);
+  --color-base-20: oklch(from var(--gs-floor) calc(l + 0.2 * var(--gs-l-gap)) c h);
+  --color-base-25: oklch(from var(--gs-floor) calc(l + 0.25 * var(--gs-l-gap)) c h);
+  --color-base-30: oklch(from var(--gs-floor) calc(l + 0.3 * var(--gs-l-gap)) c h);
+  --color-base-35: oklch(from var(--gs-floor) calc(l + 0.35 * var(--gs-l-gap)) c h);
+  --color-base-40: oklch(from var(--gs-floor) calc(l + 0.4 * var(--gs-l-gap)) c h);
+  --color-base-45: oklch(from var(--gs-floor) calc(l + 0.45 * var(--gs-l-gap)) c h);
+  --color-base-50: oklch(from var(--gs-floor) calc(l + 0.5 * var(--gs-l-gap)) c h);
+  --color-base-60: oklch(from var(--gs-floor) calc(l + 0.6 * var(--gs-l-gap)) c h);
+  --color-base-70: oklch(from var(--gs-floor) calc(l + 0.7 * var(--gs-l-gap)) c h);
+  --color-base-75: oklch(from var(--gs-floor) calc(l + 0.75 * var(--gs-l-gap)) c h);
+  --color-base-90: oklch(from var(--gs-floor) calc(l + 0.9 * var(--gs-l-gap)) c h);
+  --color-base-100: oklch(from var(--gs-floor) calc(l + 1 * var(--gs-l-gap)) c h);
 
-  --page-column: calc(#{$total-page-columns} / var(--page-columns));
+  /** Typography */
+  --font-main:
+    'Chivo Variable', 'IBM Plex Sans Variable', -apple-system, 'BlinkMacSystemFont',
+    'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
 
-  /* Root styles */
+  /** Layout */
+
+  @each $name, $layout-config in vars.$layout-config-by-name {
+    $min-width: map.get($layout-config, 'min-width');
+
+    // Mount base layout properties
+    @if $name == 'xs' {
+      --grid-columns: #{map.get($layout-config, 'columns')};
+      --grid-gutter: #{map.get($layout-config, 'gutter')};
+      --grid-margin: #{map.get($layout-config, 'margin')};
+    }
+
+    // Mount upper layout properties
+    @else {
+      @media (width >= #{$min-width}) {
+        --grid-columns: #{map.get($layout-config, 'columns')};
+        --grid-gutter: #{map.get($layout-config, 'gutter')};
+        --grid-margin: #{map.get($layout-config, 'margin')};
+      }
+    }
+  }
+
+  --nav-height: 64px;
+
+  /** Style body */
   box-sizing: border-box;
+}
+
+:root[data-theme='dark'] {
+  --accent-color: #f92751;
+  --bg-canvas-color: var(--color-base-00);
+  --font-main-color: var(--color-base-90);
+}
+
+:root[data-theme='light'] {
+  --accent-color: #0c5422;
+  --bg-canvas-color: var(--color-base-90);
+  --font-main-color: var(--color-base-00);
 }
 
 *,
@@ -36,12 +79,11 @@
   box-sizing: inherit;
   padding: 0;
   margin: 0;
-  font-family: v.$font-family-main;
-  line-height: 1.5;
 }
 
 body {
-  background-color: v.$color-main;
+  font-family: var(--font-main);
+  line-height: 1.5;
 }
 
 ul,
@@ -49,93 +91,145 @@ ol {
   list-style: none;
 }
 
+a,
+button {
+  color: inherit;
+}
+
 button {
   background: none;
   border: none;
 }
 
-.scroll-wrapper {
-  $scrollbar-width: 11px;
-  $mask-height: v.$main-nav-height;
-  $mask-image-content: linear-gradient(
-    to bottom,
-    transparent $mask-height,
-    v.$color-main calc($mask-height + 8px) calc(100vh - $mask-height)
-  );
-  $mask-size-content: 100% 100%;
+// =============================================================================
 
-  mask-image: $mask-image-content;
-  mask-size: $mask-size-content;
-  mask-position: 0 0, 100% 0;
-  mask-repeat: no-repeat, no-repeat;
-}
+// @import 'fonts';
 
-.page-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100dvh;
-  padding: v.$main-nav-height var(--page-margin) 0;
-}
+// :root {
+//   /* Page-wide variables. */
+//   --page-margin: 16px;
+//   --page-width: auto;
+//   --page-gutter: 16px;
+//   --page-columns: 4;
 
-.color-secondary {
-  color: v.$color-secondary;
-}
+//   $total-page-margin: calc(2 * var(--page-margin));
+//   $total-page-gutters: calc((var(--page-columns) - 1) * var(--page-gutter));
+//   $total-page-columns: calc(100vw - $total-page-margin - $total-page-gutters);
 
-/*
-   Small Tablet Styles
-   ========================================================================== */
+//   --page-column: calc(#{$total-page-columns} / var(--page-columns));
 
-@media (min-width: 600px) {
-  :root {
-    --page-columns: 8;
-    --page-margin: 32px;
-  }
-}
+//   /* Root styles */
+//   box-sizing: border-box;
+// }
 
-/*
-   Intermediate "Tablet-Laptop" Styles 1
-   ========================================================================== */
+// *,
+// *::before,
+// *::after {
+//   box-sizing: inherit;
+//   padding: 0;
+//   margin: 0;
+//   font-family: v.$font-family-main;
+//   line-height: 1.5;
+// }
 
-@media (min-width: 900px) {
-  :root {
-    --page-columns: 12;
-    --page-width: 840px;
-    --page-margin: auto;
-  }
+// body {
+//   background-color: v.$color-main;
+// }
 
-  .page-section {
-    padding: v.$main-nav-height 0 0;
-  }
-}
+// ul,
+// ol {
+//   list-style: none;
+// }
 
-/*
-   Intermediate "Tablet-Laptop" Styles 2
-   ========================================================================== */
+// button {
+//   background: none;
+//   border: none;
+// }
 
-@media (min-width: 1240px) {
-  :root {
-    --page-width: auto;
-    --page-margin: 200px;
-  }
+// .scroll-wrapper {
+//   $scrollbar-width: 11px;
+//   $mask-height: v.$main-nav-height;
+//   $mask-image-content: linear-gradient(
+//     to bottom,
+//     transparent $mask-height,
+//     v.$color-main calc($mask-height + 8px) calc(100vh - $mask-height)
+//   );
+//   $mask-size-content: 100% 100%;
 
-  .page-section {
-    padding: v.$main-nav-height var(--page-margin) 0;
-  }
-}
+//   mask-image: $mask-image-content;
+//   mask-size: $mask-size-content;
+//   mask-position:
+//     0 0,
+//     100% 0;
+//   mask-repeat: no-repeat, no-repeat;
+// }
 
-/*
-   Desktop and Larger Screen Styles
-   ========================================================================== */
+// .page-section {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   min-height: 100dvh;
+//   padding: v.$main-nav-height var(--page-margin) 0;
+// }
 
-@media (min-width: 1440px) {
-  :root {
-    --page-width: 1040px;
-    --page-gutters: 24px;
-    --page-margin: auto;
-  }
+// .color-secondary {
+//   color: v.$color-secondary;
+// }
 
-  .page-section {
-    padding: v.$main-nav-height 0 0;
-  }
-}
+// /*
+//    Small Tablet Styles
+//    ========================================================================== */
+
+// @media (min-width: 600px) {
+//   :root {
+//     --page-columns: 8;
+//     --page-margin: 32px;
+//   }
+// }
+
+// /*
+//    Intermediate "Tablet-Laptop" Styles 1
+//    ========================================================================== */
+
+// @media (min-width: 900px) {
+//   :root {
+//     --page-columns: 12;
+//     --page-width: 840px;
+//     --page-margin: auto;
+//   }
+
+//   .page-section {
+//     padding: v.$main-nav-height 0 0;
+//   }
+// }
+
+// /*
+//    Intermediate "Tablet-Laptop" Styles 2
+//    ========================================================================== */
+
+// @media (min-width: 1240px) {
+//   :root {
+//     --page-width: auto;
+//     --page-margin: 200px;
+//   }
+
+//   .page-section {
+//     padding: v.$main-nav-height var(--page-margin) 0;
+//   }
+// }
+
+// /*
+//    Desktop and Larger Screen Styles
+//    ========================================================================== */
+
+// @media (min-width: 1440px) {
+//   :root {
+//     --page-width: 1040px;
+//     --page-gutters: 24px;
+//     --page-margin: auto;
+//   }
+
+//   .page-section {
+//     padding: v.$main-nav-height 0 0;
+//   }
+// }

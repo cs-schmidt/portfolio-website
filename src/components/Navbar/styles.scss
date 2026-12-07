@@ -1,0 +1,253 @@
+@use 'sass:math' as math;
+@use '../../styles/variables' as vars;
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+  padding: 0 var(--grid-margin);
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    backdrop-filter: blur(4px);
+  }
+}
+
+.nav__logo {
+  display: flex;
+  padding: 12px;
+  border-radius: 32px;
+}
+
+.nav__controls {
+  display: flex;
+  column-gap: 20px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.nav__theme-toggle {
+  $btn-size: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $btn-size;
+  color: var(--font-main-color);
+  cursor: pointer;
+
+  .svg-inline--fa {
+    width: $btn-size;
+  }
+}
+
+.nav__menu-toggle {
+  $btn-size: 20px;
+  $bar-height: math.div($btn-size, 5);
+  $bar-offset: math.div($btn-size - $bar-height, 2);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: $btn-size;
+  height: $btn-size;
+  color: var(--font-main-color);
+
+  &-bar {
+    height: $bar-height;
+    background-color: var(--font-main-color);
+    border-radius: $bar-height;
+    transform-origin: center;
+    transition:
+      transform 200ms ease,
+      opacity 150ms ease;
+  }
+
+  &[aria-expanded='true'] {
+    .nav__menu-toggle-bar:nth-of-type(1) {
+      transform: translateY($bar-offset) rotate(45deg);
+    }
+
+    .nav__menu-toggle-bar:nth-of-type(2) {
+      opacity: 0;
+    }
+
+    .nav__menu-toggle-bar:nth-of-type(3) {
+      transform: translateY(-$bar-offset) rotate(-45deg);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--font-main-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+.nav__menu {
+  position: fixed;
+  inset: var(--nav-height) 0 0 auto;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  backdrop-filter: blur(4px);
+  transform: translateX(100%);
+  transition: transform 200ms ease-in-out;
+
+  &--open {
+    display: flex;
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+}
+
+.nav__inner-links {
+  display: flex;
+  flex-direction: column;
+  margin-block: auto;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--font-main-color);
+
+  > li {
+    position: relative;
+  }
+
+  > li::before,
+  > li:last-child::after {
+    position: absolute;
+    left: 50%;
+    width: 90%;
+    height: 2px;
+    content: '';
+    background-color: currentcolor;
+    opacity: 0.2;
+    transform: translateX(-50%);
+  }
+
+  > li::before {
+    top: -1px;
+  }
+
+  > li::after {
+    bottom: 1px;
+  }
+
+  > li > a {
+    display: block;
+    padding: 24px 0;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  > li > a:hover,
+  > li > a:focus-visible,
+  > li > a:active {
+    background-color: color-mix(in srgb, currentcolor 15%, transparent);
+  }
+
+  > li > a:hover,
+  > li > a:focus-visible {
+    color: var(--accent-color, inherit);
+    letter-spacing: 0.03em;
+  }
+}
+
+.nav__outer-links {
+  $btn-size: 24px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 24px 0;
+  font-size: $btn-size;
+  line-height: 1;
+  color: var(--font-main-color);
+
+  .nav__icon-link {
+    display: flex;
+  }
+
+  .svg-inline--fa {
+    width: $btn-size;
+  }
+}
+
+@include vars.respond-to('sm') {
+  .nav__controls {
+    order: 2;
+  }
+
+  .nav__theme-toggle {
+    margin-left: 16px;
+  }
+
+  .nav__menu-toggle {
+    display: none;
+  }
+
+  .nav__menu {
+    position: static;
+    display: flex;
+    visibility: initial;
+    flex-direction: initial;
+    column-gap: 16px;
+    justify-content: initial;
+    order: 1;
+    margin-block: initial;
+    backdrop-filter: initial;
+    transform: none;
+    transition: none;
+
+    &--open {
+      transform: initial;
+    }
+  }
+
+  .nav__inner-links {
+    flex-direction: row;
+    column-gap: 16px;
+    margin-left: auto;
+    font-size: 20px;
+
+    & > li {
+      width: initial;
+    }
+
+    & > li::before,
+    & > li:last-child::after {
+      display: none;
+    }
+
+    & > li > a {
+      padding: 0;
+    }
+
+    & > li > a:hover,
+    & > li > a:focus-visible {
+      letter-spacing: initial;
+      background-color: transparent;
+    }
+
+    & > li > a:active {
+      background-color: transparent;
+    }
+  }
+
+  .nav__outer-links {
+    column-gap: 16px;
+    padding: 0;
+    font-size: 20px;
+  }
+}
