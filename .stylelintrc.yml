@@ -3,5 +3,6 @@ extends:
   - 'stylelint-config-recess-order'
   - 'stylelint-prettier/recommended'
 rules:
-  selector-class-pattern: null
   scss/at-rule-no-unknown: [true, { ignoreAtRules: [import-normalize] }]
+  scss/operator-no-newline-before: null
+  selector-class-pattern: null
