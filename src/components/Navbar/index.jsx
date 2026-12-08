@@ -1,7 +1,6 @@
+import { useLenis } from 'lenis/react';
 import { useState, useEffect } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithubSquare, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons';
+import { FaSquareGithub, FaLinkedin, FaSun, FaMoon } from 'react-icons/fa6';
 
 import { useTheme } from '../../context/ThemeProvider';
 import logo from '../../assets/images/logo.svg';
@@ -11,6 +10,12 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const lenis = useLenis();
+
+  function scrollTo(event, targetId) {
+    event.preventDefault();
+    lenis?.scrollTo(targetId);
+  }
 
   useEffect(function watchBreakpoint() {
     // TODO: Pull in media query breakpoing from styles.
@@ -27,7 +32,12 @@ export default function Navbar() {
 
   return (
     <nav className="nav">
-      <a className="nav__logo" href="#top" aria-label="Scroll to top" onClick={() => {}}>
+      <a
+        className="nav__logo"
+        href="#top"
+        aria-label="Scroll to top"
+        onClick={(e) => scrollTo(e, '#hero')}
+      >
         <img src={logo} alt="" />
       </a>
 
@@ -38,7 +48,7 @@ export default function Navbar() {
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           onClick={toggleTheme}
         >
-          <FontAwesomeIcon icon={theme === 'dark' ? faSun : faMoon} aria-hidden="true" />
+          {theme === 'dark' ? <FaSun /> : <FaMoon />}
         </button>
 
         <button
@@ -58,7 +68,7 @@ export default function Navbar() {
       <div id="nav-menu" className={`nav__menu ${isMenuOpen ? 'nav__menu--open' : ''}`}>
         <ul className="nav__inner-links">
           <li>
-            <a href="#About" onClick={() => {}}>
+            <a href="#About" onClick={(e) => scrollTo(e, '#about')}>
               About
             </a>
           </li>
@@ -83,11 +93,7 @@ export default function Navbar() {
               target="_blank"
               aria-label="GitHub profile"
             >
-              <FontAwesomeIcon
-                className="nav__icon-link"
-                icon={faGithubSquare}
-                aria-hidden="true"
-              />
+              <FaSquareGithub className="nav__icon-link" aria-hidden="true" />
             </a>
           </li>
           <li>
@@ -98,11 +104,7 @@ export default function Navbar() {
               target="_blank"
               aria-label="LinkedIn profile"
             >
-              <FontAwesomeIcon
-                className="nav__icon-link"
-                icon={faLinkedin}
-                aria-hidden="true"
-              />
+              <FaLinkedin className="nav__icon-link" aria-hidden="true" />
             </a>
           </li>
         </ul>

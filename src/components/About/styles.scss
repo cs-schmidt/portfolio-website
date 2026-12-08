@@ -1,0 +1,117 @@
+@use 'sass:map';
+@use '../../styles/variables' as vars;
+
+// TODO: Extract this out of here later.
+.accent {
+  color: var(--accent-color);
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  border-radius: 24px;
+}
+
+.about__content {
+  max-width: 648px;
+  padding: 20px 16px;
+  margin: 0 var(--grid-margin);
+  font-size: 14px;
+  color: var(--font-main-color);
+  background-color: color-mix(in srgb, var(--bg-canvas-color) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-base-90) 70%, transparent);
+  border-radius: 12px;
+}
+
+.about__heading {
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 28px;
+  line-height: 1;
+
+  &-icon {
+    color: var(--accent-color);
+  }
+}
+
+.about__body {
+  display: grid;
+  grid-template-areas:
+    'summary'
+    'headshot'
+    'education'
+    'skills';
+  grid-template-columns: 1fr;
+  gap: 24px;
+
+  @media (width >= 600px) {
+    grid-template-areas:
+      'summary headshot'
+      'education education'
+      'skills skills';
+    align-items: start;
+  }
+}
+
+.about__summary {
+  display: flex;
+  flex-direction: column;
+  grid-area: summary;
+  row-gap: 16px;
+  font-weight: 500;
+}
+
+.about__headshot {
+  grid-area: headshot;
+  justify-self: center;
+  max-height: 240px;
+  border-radius: 12px;
+}
+
+.about__education {
+  display: grid;
+  grid-area: education;
+}
+
+// TODO: Extract to a mixin.
+.about__education-heading,
+.about__skills-heading {
+  margin-bottom: 14px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.about__degree {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-size: 14px;
+
+  &-institution {
+    font-weight: 800;
+  }
+
+  &-location,
+  &-date-range {
+    font-style: italic;
+  }
+}
+
+.about__skills {
+  grid-area: skills;
+}
+
+.about__skill-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  place-items: center;
+
+  li {
+    display: flex;
+  }
+}

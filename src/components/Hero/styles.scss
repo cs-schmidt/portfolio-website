@@ -1,0 +1,26 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.hero__tagline {
+  width: min(280px, 100% - calc(2 * var(--grid-margin)));
+  min-height: 90px;
+  padding: 8px 12px;
+  font-size: 24px;
+  font-weight: 500;
+  vertical-align: center;
+  color: var(--font-main-color);
+  text-align: center;
+  background-color: color-mix(in srgb, var(--hero-content-bg-color) 80%, transparent);
+  border-radius: 12px;
+}
+
+.hero__name,
+.hero__role {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  color: var(--accent-color);
+}

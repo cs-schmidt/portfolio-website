@@ -90,6 +90,7 @@
 }
 
 .nav__menu {
+  // TODO: Resolve z-index issue.
   position: fixed;
   inset: var(--nav-height) 0 0 auto;
   display: none;
@@ -177,9 +178,6 @@
 
   .nav__icon-link {
     display: flex;
-  }
-
-  .svg-inline--fa {
     width: $btn-size;
   }
 }

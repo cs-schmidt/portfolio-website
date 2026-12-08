@@ -26,6 +26,7 @@
   --color-base-70: oklch(from var(--gs-floor) calc(l + 0.7 * var(--gs-l-gap)) c h);
   --color-base-75: oklch(from var(--gs-floor) calc(l + 0.75 * var(--gs-l-gap)) c h);
   --color-base-90: oklch(from var(--gs-floor) calc(l + 0.9 * var(--gs-l-gap)) c h);
+  --color-base-95: oklch(from var(--gs-floor) calc(l + 0.95 * var(--gs-l-gap)) c h);
   --color-base-100: oklch(from var(--gs-floor) calc(l + 1 * var(--gs-l-gap)) c h);
 
   /** Typography */
@@ -65,12 +66,14 @@
   --accent-color: #f92751;
   --bg-canvas-color: var(--color-base-00);
   --font-main-color: var(--color-base-90);
+  --hero-content-bg-color: var(--color-base-00);
 }
 
 :root[data-theme='light'] {
   --accent-color: #0c5422;
   --bg-canvas-color: var(--color-base-90);
   --font-main-color: var(--color-base-00);
+  --hero-content-bg-color: var(--color-base-95);
 }
 
 *,
@@ -99,6 +102,18 @@ button {
 button {
   background: none;
   border: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
 }
 
 // =============================================================================

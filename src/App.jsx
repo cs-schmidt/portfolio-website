@@ -1,13 +1,19 @@
+import { ReactLenis } from 'lenis/react';
 import ThemeProvider from './context/ThemeProvider';
 import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
 import Background from './components/Background';
+import 'lenis/dist/lenis.css';
 import './App.scss';
 
 export default function App() {
   return (
     <ThemeProvider>
-      {/* NOTE: Keep Navbar and Background outside the locomotive scroll. */}
+      <ReactLenis root />
       <Navbar />
+      <Hero />
+      <About />
       <Background />
     </ThemeProvider>
   );
