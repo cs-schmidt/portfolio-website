@@ -1,7 +1,6 @@
 @use 'sass:math' as math;
-@use '../../styles/variables' as vars;
 
-.nav {
+.navbar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 9999;
@@ -10,12 +9,12 @@
   height: var(--nav-height);
   padding: 0 var(--grid-margin);
 
-  &:has(.nav__menu--open) {
+  &:has(.navbar__menu--open) {
     background-color: var(--nav-bg-color);
     transition: background-color 150ms ease-in;
   }
 
-  &:not(:has(.nav__menu--open))::before {
+  &:not(:has(.navbar__menu--open))::before {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -24,18 +23,18 @@
   }
 }
 
-.nav__logo {
+.navbar__logo {
   display: inline-flex;
 }
 
-.nav__controls {
+.navbar__controls {
   display: flex;
   column-gap: 20px;
   align-items: center;
   margin-left: auto;
 }
 
-.nav__theme-toggle {
+.navbar__theme-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,7 +43,7 @@
   cursor: pointer;
 }
 
-.nav__menu-toggle {
+.navbar__menu-toggle {
   $size: 20px;
   $bar-height: math.div($size, 5);
   $bar-offset: math.div($size - $bar-height, 2);
@@ -67,15 +66,15 @@
   }
 
   &[aria-expanded='true'] {
-    .nav__menu-toggle-bar:nth-of-type(1) {
+    .navbar__menu-toggle-bar:nth-of-type(1) {
       transform: translateY($bar-offset) rotate(45deg);
     }
 
-    .nav__menu-toggle-bar:nth-of-type(2) {
+    .navbar__menu-toggle-bar:nth-of-type(2) {
       opacity: 0;
     }
 
-    .nav__menu-toggle-bar:nth-of-type(3) {
+    .navbar__menu-toggle-bar:nth-of-type(3) {
       transform: translateY(-$bar-offset) rotate(-45deg);
     }
   }
@@ -87,7 +86,7 @@
   }
 }
 
-.nav__menu {
+.navbar__menu {
   position: fixed;
   inset: var(--nav-height) 0 0 auto;
   display: flex;
@@ -108,7 +107,7 @@
   }
 }
 
-.nav__inner-links {
+.navbar__inner-links {
   display: flex;
   flex-direction: column;
   margin-block: auto;
@@ -161,7 +160,7 @@
   }
 }
 
-.nav__outer-links {
+.navbar__outer-links {
   position: relative;
   display: flex;
   align-items: center;
@@ -172,7 +171,7 @@
   color: var(--font-main-color);
 }
 
-.nav__icon-link {
+.navbar__icon-link {
   display: inline-flex;
 
   &:hover,
@@ -181,20 +180,20 @@
   }
 }
 
-@include vars.respond-to('sm') {
-  .nav__controls {
+@media (width >= 600px) {
+  .navbar__controls {
     order: 2;
   }
 
-  .nav__theme-toggle {
+  .navbar__theme-toggle {
     margin-left: 16px;
   }
 
-  .nav__menu-toggle {
+  .navbar__menu-toggle {
     display: none;
   }
 
-  .nav__menu {
+  .navbar__menu {
     position: static;
     display: flex;
     visibility: initial;
@@ -212,7 +211,7 @@
     }
   }
 
-  .nav__inner-links {
+  .navbar__inner-links {
     flex-direction: row;
     column-gap: 16px;
     margin-left: auto;
@@ -238,7 +237,7 @@
     }
   }
 
-  .nav__outer-links {
+  .navbar__outer-links {
     position: static;
     column-gap: 16px;
     padding: 0;

@@ -64,9 +64,11 @@ export default defineConfig([
   {
     files: [lintingTargets.sourceJs, lintingTargets.sourceJsx],
     languageOptions: {
-      globals: globals.browser,
-      // Compile-time global replacements (see DefinePlugin in Webpack config).
-      process: 'readonly'
+      globals: {
+        ...globals.browser,
+        // Compile-time global replacements (see DefinePlugin in Webpack config).
+        process: 'readonly'
+      }
     }
   },
 

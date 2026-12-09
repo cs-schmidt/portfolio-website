@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { useLenis } from 'lenis/react';
 import { useState, useEffect, useRef } from 'react';
 import { FaSquareGithub, FaLinkedin, FaSun, FaMoon } from 'react-icons/fa6';
@@ -10,48 +11,82 @@ export default function Navbar() {
   const lenis = useLenis();
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navMenuRef = useRef(null);
+  const menuRef = useRef(null);
+
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
-  function handleInnerLinkClick(targetId) {
-    return (e) => {
-      if (isMenuOpen) lenis?.start();
-      setIsMenuOpen(false);
+  /**
+   * Makes a click handler that closes the mobile menu and smoothly scrolls to
+   * `target` via Lenis with `options` (falls back to native navigation if Lenis
+   * is missing). If `target` is omitted, resolves from the element's `href` and
+   * no-ops if none exists.
+   */
+  function createScrollToHandler({ target, ...options } = {}) {
+    return function scrollToHandler(event) {
+      // Warn of improper usage during development
+      if (process.env.NODE_ENV === 'development') {
+        const tagName = event.currentTarget?.tagName;
+        if (tagName !== 'A' && tagName !== 'BUTTON') {
+          const received = tagName ? `<${tagName.toLowerCase()}>` : 'an unknown target';
+          console.warn(
+            '[createScrollToHandler]: Expected handler to be attached to an <a> or ' +
+              `<button> element, not ${received}. Non-interactive elements break ` +
+              'keyboard accessibility and native fallbacks.'
+          );
+        }
+      }
+
+      if (isMenuOpen) {
+        lenis?.start();
+        setIsMenuOpen(false);
+      }
+
+      // Fall back to an 'href' attribute if `target` is omitted; no-op if
+      // resolution is nullish.
+      const resolvedTarget =
+        target === undefined ? event.currentTarget?.getAttribute('href') : target;
+      if (resolvedTarget === null) return;
+
       if (lenis) {
-        e.preventDefault();
-        lenis.scrollTo(targetId);
+        lenis.scrollTo(resolvedTarget, options);
+        event.preventDefault();
       }
     };
   }
 
   useEffect(
     function toggleScrolling() {
-      if (lenis) {
-        if (isMenuOpen) lenis.stop();
-        else lenis.start();
+      if (isMenuOpen) {
+        lenis?.stop();
+        document.documentElement.style.overflow = 'hidden';
       }
 
-      return () => lenis?.start();
+      // Re-enables scrolling when the menu closes or if the navbar were to
+      // unmount.
+      return function reenableScrolling() {
+        lenis?.start();
+        document.documentElement.style.removeProperty('overflow');
+      };
     },
     [isMenuOpen, lenis]
   );
 
   useEffect(function syncMenuWithBreakpoint() {
-    // TODO: Pull in media query breakpoing from styles.
+    // TODO: Pull in media query breakpoint from styles.
     const breakpointQuery = matchMedia('(width >= 600px)');
 
     const handleBreakpoint = () => {
       setIsMenuOpen(false);
 
-      const navMenu = navMenuRef.current;
-      if (!navMenu) return;
+      const menu = menuRef.current;
+      if (!menu) return;
 
-      navMenu.style.transition = 'none';
+      menu.style.transition = 'none';
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          navMenu.style.removeProperty('transition');
-          if (!navMenu.getAttribute('style')) navMenu.removeAttribute('style');
+          menu.style.removeProperty('transition');
+          if (!menu.getAttribute('style')) menu.removeAttribute('style');
         });
       });
     };
@@ -63,19 +98,19 @@ export default function Navbar() {
 
   return (
     <header>
-      <nav className="nav" aria-label="Main">
+      <nav className="navbar" aria-label="Main">
         <a
-          className="nav__logo"
+          className="navbar__logo"
           href="#hero"
           aria-label="Ethan Schmidt - Scroll to top"
-          onClick={handleInnerLinkClick('#hero')}
+          onClick={createScrollToHandler()}
         >
           <Logo aria-hidden="true" />
         </a>
 
-        <div className="nav__controls">
+        <div className="navbar__controls">
           <button
-            className="nav__theme-toggle"
+            className="navbar__theme-toggle"
             type="button"
             aria-label={
               theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
@@ -89,46 +124,46 @@ export default function Navbar() {
             )}
           </button>
           <button
-            className="nav__menu-toggle"
+            className="navbar__menu-toggle"
             type="button"
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-controls="nav-menu"
+            aria-controls="navbar-menu"
             aria-expanded={isMenuOpen}
             onClick={toggleMenu}
           >
-            <span className="nav__menu-toggle-bar" aria-hidden="true" />
-            <span className="nav__menu-toggle-bar" aria-hidden="true" />
-            <span className="nav__menu-toggle-bar" aria-hidden="true" />
+            <span className="navbar__menu-toggle-bar" aria-hidden="true" />
+            <span className="navbar__menu-toggle-bar" aria-hidden="true" />
+            <span className="navbar__menu-toggle-bar" aria-hidden="true" />
           </button>
         </div>
 
         <div
-          ref={navMenuRef}
-          id="nav-menu"
-          className={`nav__menu ${isMenuOpen ? 'nav__menu--open' : ''}`.trim()}
+          ref={menuRef}
+          id="navbar-menu"
+          className={clsx('navbar__menu', isMenuOpen && 'navbar__menu--open')}
         >
-          <ul className="nav__inner-links">
+          <ul className="navbar__inner-links">
             <li>
-              <a href="#about" onClick={handleInnerLinkClick('#about')}>
+              <a href="#about" onClick={createScrollToHandler({ offset: -64 })}>
                 About
               </a>
             </li>
             <li>
-              <a href="#projects" onClick={handleInnerLinkClick('#projects')}>
+              <a href="#projects" onClick={createScrollToHandler({ offset: -64 })}>
                 Projects
               </a>
             </li>
             <li>
-              <a href="#contact" onClick={handleInnerLinkClick('#contact')}>
+              <a href="#contact" onClick={createScrollToHandler({ offset: -64 })}>
                 Contact
               </a>
             </li>
           </ul>
 
-          <ul className="nav__outer-links">
+          <ul className="navbar__outer-links">
             <li>
               <a
-                className="nav__icon-link"
+                className="navbar__icon-link"
                 href="https://github.com/cs-schmidt"
                 rel="author external noopener noreferrer"
                 target="_blank"
@@ -139,7 +174,7 @@ export default function Navbar() {
             </li>
             <li>
               <a
-                className="nav__icon-link"
+                className="navbar__icon-link"
                 href="https://www.linkedin.com/in/cs-schmidt"
                 rel="author external noopener noreferrer"
                 target="_blank"
