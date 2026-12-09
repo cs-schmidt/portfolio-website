@@ -5,6 +5,7 @@ import CopyPlugin from 'copy-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import ProgressBarPlugin from 'progress-bar-webpack-plugin';
+import webpack from 'webpack';
 import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
 
 const rootDir = import.meta.dirname;
@@ -95,6 +96,10 @@ export default (_, { mode }) => {
       ]
     },
     plugins: [
+      // Defines compile-time replacements for variables.
+      new webpack.DefinePlugin({
+        'process.env.NODE_ENV': JSON.stringify(mode)
+      }),
       new HtmlWebpackPlugin({
         filename: 'index.html',
         template: path.join(rootDir, 'src/index.html')
