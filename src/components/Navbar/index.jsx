@@ -7,11 +7,11 @@ import { useTheme } from '../../context/ThemeProvider';
 import './styles.scss';
 
 export default function Navbar() {
-  const navMenuRef = useRef(null);
+  const lenis = useLenis();
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navMenuRef = useRef(null);
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
-  const lenis = useLenis();
 
   function handleInnerLinkClick(targetId) {
     return (e) => {
@@ -22,6 +22,18 @@ export default function Navbar() {
       }
     };
   }
+
+  useEffect(
+    function toggleScrolling() {
+      if (lenis) {
+        if (isMenuOpen) lenis.stop();
+        else lenis.start();
+      }
+
+      return () => lenis?.start();
+    },
+    [isMenuOpen, lenis]
+  );
 
   useEffect(function syncMenuWithBreakpoint() {
     // TODO: Pull in media query breakpoing from styles.
