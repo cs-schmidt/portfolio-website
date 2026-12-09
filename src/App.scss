@@ -25,6 +25,8 @@
   --color-base-60: oklch(from var(--gs-floor) calc(l + 0.6 * var(--gs-l-gap)) c h);
   --color-base-70: oklch(from var(--gs-floor) calc(l + 0.7 * var(--gs-l-gap)) c h);
   --color-base-75: oklch(from var(--gs-floor) calc(l + 0.75 * var(--gs-l-gap)) c h);
+  --color-base-80: oklch(from var(--gs-floor) calc(l + 0.8 * var(--gs-l-gap)) c h);
+  --color-base-85: oklch(from var(--gs-floor) calc(l + 0.85 * var(--gs-l-gap)) c h);
   --color-base-90: oklch(from var(--gs-floor) calc(l + 0.9 * var(--gs-l-gap)) c h);
   --color-base-95: oklch(from var(--gs-floor) calc(l + 0.95 * var(--gs-l-gap)) c h);
   --color-base-100: oklch(from var(--gs-floor) calc(l + 1 * var(--gs-l-gap)) c h);
@@ -68,9 +70,16 @@
   --font-main-color: var(--color-base-90);
   --hero-content-bg-color: var(--color-base-00);
   --logo-text-color: var(--color-base-95);
-  --logo-bg-fill-color: var(--color-base-05);
+  --logo-bg-fill-color: var(--color-base-00);
   --logo-bg-stroke-color: var(--color-base-95);
   --nav-bg-color: color-mix(in srgb, var(--color-base-00) 95%, transparent);
+  --card-surface-bg-color: color-mix(
+    in srgb,
+    var(--hero-content-bg-color) 80%,
+    transparent
+  );
+  --card-surface-border: 1px solid
+    color-mix(in srgb, var(--color-base-70) 70%, transparent);
 }
 
 :root[data-theme='light'] {
@@ -82,6 +91,13 @@
   --logo-bg-fill-color: var(--color-base-95);
   --logo-bg-stroke-color: var(--color-base-05);
   --nav-bg-color: color-mix(in srgb, var(--color-base-90) 95%, transparent);
+  --card-surface-bg-color: color-mix(
+    in srgb,
+    var(--hero-content-bg-color) 80%,
+    transparent
+  );
+  --card-surface-border: 1px solid
+    color-mix(in srgb, var(--color-base-10) 70%, transparent);
 }
 
 *,
