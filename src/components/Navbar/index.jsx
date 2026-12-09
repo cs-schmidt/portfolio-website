@@ -15,6 +15,7 @@ export default function Navbar() {
 
   function handleInnerLinkClick(targetId) {
     return (e) => {
+      if (isMenuOpen) lenis?.start();
       setIsMenuOpen(false);
       if (lenis) {
         e.preventDefault();
