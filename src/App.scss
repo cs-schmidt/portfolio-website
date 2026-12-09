@@ -67,6 +67,10 @@
   --bg-canvas-color: var(--color-base-00);
   --font-main-color: var(--color-base-90);
   --hero-content-bg-color: var(--color-base-00);
+  --logo-text-color: var(--color-base-95);
+  --logo-bg-fill-color: var(--color-base-05);
+  --logo-bg-stroke-color: var(--color-base-95);
+  --nav-bg-color: color-mix(in srgb, var(--color-base-00) 95%, transparent);
 }
 
 :root[data-theme='light'] {
@@ -74,6 +78,10 @@
   --bg-canvas-color: var(--color-base-90);
   --font-main-color: var(--color-base-00);
   --hero-content-bg-color: var(--color-base-95);
+  --logo-text-color: var(--color-base-05);
+  --logo-bg-fill-color: var(--color-base-95);
+  --logo-bg-stroke-color: var(--color-base-05);
+  --nav-bg-color: color-mix(in srgb, var(--color-base-90) 95%, transparent);
 }
 
 *,
@@ -95,7 +103,8 @@ ol {
 }
 
 a,
-button {
+button,
+p {
   color: inherit;
 }
 

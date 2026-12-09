@@ -1,0 +1,10 @@
+.logo__bg {
+  fill: var(--logo-bg-fill-color);
+  stroke: var(--logo-bg-stroke-color);
+}
+
+.logo__text {
+  dominant-baseline: central;
+  text-anchor: middle;
+  fill: var(--logo-text-color);
+}

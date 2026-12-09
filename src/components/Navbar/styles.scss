@@ -9,7 +9,12 @@
   height: var(--nav-height);
   padding: 0 var(--grid-margin);
 
-  &::before {
+  &:has(.nav__menu--open) {
+    background-color: var(--nav-bg-color);
+    transition: background-color 150ms ease-in;
+  }
+
+  &:not(:has(.nav__menu--open))::before {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -19,9 +24,7 @@
 }
 
 .nav__logo {
-  display: flex;
-  padding: 12px;
-  border-radius: 32px;
+  display: inline-flex;
 }
 
 .nav__controls {
@@ -32,30 +35,24 @@
 }
 
 .nav__theme-toggle {
-  $btn-size: 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: $btn-size;
+  font-size: 20px;
   color: var(--font-main-color);
   cursor: pointer;
-
-  .svg-inline--fa {
-    width: $btn-size;
-  }
 }
 
 .nav__menu-toggle {
-  $btn-size: 20px;
-  $bar-height: math.div($btn-size, 5);
-  $bar-offset: math.div($btn-size - $bar-height, 2);
+  $size: 20px;
+  $bar-height: math.div($size, 5);
+  $bar-offset: math.div($size - $bar-height, 2);
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: $btn-size;
-  height: $btn-size;
+  width: $size;
+  height: $size;
   color: var(--font-main-color);
 
   &-bar {
@@ -90,24 +87,23 @@
 }
 
 .nav__menu {
-  // TODO: Resolve z-index issue.
   position: fixed;
   inset: var(--nav-height) 0 0 auto;
-  display: none;
+  display: flex;
+  visibility: hidden;
   flex-direction: column;
   justify-content: space-between;
-  width: 100%;
-  backdrop-filter: blur(4px);
+  width: 100svw;
   transform: translateX(100%);
-  transition: transform 200ms ease-in-out;
+  transition:
+    visibility 150ms ease-in,
+    background-color 150ms ease-in,
+    transform 200ms ease-in-out;
 
   &--open {
-    display: flex;
+    visibility: visible;
+    background-color: var(--nav-bg-color);
     transform: translateX(0);
-
-    @starting-style {
-      transform: translateX(100%);
-    }
   }
 }
 
@@ -165,20 +161,22 @@
 }
 
 .nav__outer-links {
-  $btn-size: 24px;
-
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
   padding: 24px 0;
-  font-size: $btn-size;
+  font-size: 24px;
   line-height: 1;
   color: var(--font-main-color);
+}
 
-  .nav__icon-link {
-    display: flex;
-    width: $btn-size;
+.nav__icon-link {
+  display: inline-flex;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-color, inherit);
   }
 }
 
@@ -219,10 +217,6 @@
     margin-left: auto;
     font-size: 20px;
 
-    & > li {
-      width: initial;
-    }
-
     & > li::before,
     & > li:last-child::after {
       display: none;
@@ -244,8 +238,13 @@
   }
 
   .nav__outer-links {
+    position: static;
     column-gap: 16px;
     padding: 0;
     font-size: 20px;
+
+    li {
+      display: flex;
+    }
   }
 }
