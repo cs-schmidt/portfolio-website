@@ -77,7 +77,8 @@ export default defineConfig([
     files: [lintingTargets.sourceJsx],
     extends: [jsxOnlyConfig],
     rules: {
-      'react/no-unknown-property': ['off']
+      'react/no-unknown-property': ['off'],
+      'react/require-default-props': ['error', { functions: 'defaultArguments' }]
     }
   },
 
