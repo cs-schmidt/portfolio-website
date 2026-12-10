@@ -28,6 +28,7 @@ export default function Navbar() {
         const tagName = event.currentTarget?.tagName;
         if (tagName !== 'A' && tagName !== 'BUTTON') {
           const received = tagName ? `<${tagName.toLowerCase()}>` : 'an unknown target';
+          /* eslint no-console: "off" */
           console.warn(
             '[createScrollToHandler]: Expected handler to be attached to an <a> or ' +
               `<button> element, not ${received}. Non-interactive elements break ` +
@@ -144,7 +145,7 @@ export default function Navbar() {
         >
           <ul className="navbar__inner-links">
             <li>
-              <a href="#about" onClick={createScrollToHandler({ offset: -64 })}>
+              <a href="#about" onClick={createScrollToHandler()}>
                 About
               </a>
             </li>

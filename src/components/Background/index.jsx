@@ -132,7 +132,7 @@ function NoiseSphere() {
  * keep the sphere inside the band below the nav and inside the content column.
  */
 function computeFitVars(camera, canvasHeight) {
-  const navbar = document.querySelector('.nav');
+  const navbar = document.querySelector('.navbar');
   const navBottom = navbar ? navbar.getBoundingClientRect().bottom : 0;
 
   const bandHeight = Math.max(canvasHeight - navBottom - 2 * VERT_OFFSET, 1);

@@ -80,6 +80,7 @@
   );
   --card-surface-border: 1px solid
     color-mix(in srgb, var(--color-base-70) 70%, transparent);
+  --about-headshot-filter: contrast(85%) brightness(75%);
 }
 
 :root[data-theme='light'] {
@@ -98,6 +99,7 @@
   );
   --card-surface-border: 1px solid
     color-mix(in srgb, var(--color-base-10) 70%, transparent);
+  --about-headshot-filter: contrast(70%) brightness(120%);
 }
 
 *,
@@ -127,6 +129,10 @@ p {
 button {
   background: none;
   border: none;
+}
+
+.accent {
+  color: var(--accent-color);
 }
 
 .sr-only {

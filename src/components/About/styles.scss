@@ -1,41 +1,37 @@
 @use 'sass:map';
 @use '../../styles/variables' as vars;
 
-// TODO: Extract this out of here later.
-.accent {
-  color: var(--accent-color);
-}
-
 .about {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100svh;
-  border-radius: 24px;
+  padding: calc(64px + 16px) 0;
+  font-size: 16px;
+  outline: 2px solid blue;
 }
 
 .about__content {
-  max-width: 648px;
-  padding: 20px 16px;
+  max-width: 716px;
+  padding: 20px;
   margin: 0 var(--grid-margin);
-  font-size: 14px;
   color: var(--font-main-color);
-  background-color: color-mix(in srgb, var(--bg-canvas-color) 80%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-base-90) 70%, transparent);
+  background-color: var(--card-surface-bg-color);
+  border: var(--card-surface-border);
   border-radius: 12px;
 }
 
 .about__heading {
   display: flex;
   column-gap: 10px;
-  align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   font-size: 28px;
   line-height: 1;
+}
 
-  &-icon {
-    color: var(--accent-color);
-  }
+.about__heading-icon {
+  font-size: 24px;
+  color: var(--accent-color);
 }
 
 .about__body {
@@ -53,7 +49,6 @@
       'summary headshot'
       'education education'
       'skills skills';
-    align-items: start;
   }
 }
 
@@ -62,14 +57,30 @@
   flex-direction: column;
   grid-area: summary;
   row-gap: 16px;
-  font-weight: 500;
 }
 
 .about__headshot {
   grid-area: headshot;
   justify-self: center;
-  max-height: 240px;
-  border-radius: 12px;
+  max-width: 100%;
+  max-height: 290px;
+  background: conic-gradient(
+      from 170deg,
+      rgb(255 255 255 / 60%) 0deg,
+      rgb(255 255 255 / 60%) 60deg,
+      rgb(255 255 255 / 100%) 90deg,
+      rgb(255 255 255 / 80%) 140deg,
+      rgb(255 255 255 / 100%) 230deg,
+      rgb(255 255 255 / 100%) 260deg,
+      rgb(255 255 255 / 60%) 360deg
+    )
+    border-box;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  filter: var(--about-headshot-filter);
+  transform: scaleX(-1);
+
+  // border: 1px solid color-mix(in srgb, var(--color-base-50) 70%, transparent);
 }
 
 .about__education {
@@ -77,26 +88,39 @@
   grid-area: education;
 }
 
-// TODO: Extract to a mixin.
 .about__education-heading,
 .about__skills-heading {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   font-size: 24px;
   line-height: 1;
 }
 
 .about__degree {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  font-size: 14px;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 1;
 
   &-institution {
-    font-weight: 800;
+    font-weight: 700;
+  }
+
+  &-credential {
+    font-weight: 500;
+  }
+
+  &-location {
+    justify-self: right;
+  }
+
+  &-date-range {
+    text-align: right;
   }
 
   &-location,
   &-date-range {
+    font-size: 14px;
     font-style: italic;
   }
 }
@@ -108,8 +132,9 @@
 .about__skill-icons {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-  gap: 8px;
+  gap: 16px;
   place-items: center;
+  font-size: 32px;
 
   li {
     display: flex;
