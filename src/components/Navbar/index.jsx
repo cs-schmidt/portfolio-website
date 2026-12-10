@@ -150,12 +150,12 @@ export default function Navbar() {
               </a>
             </li>
             <li>
-              <a href="#projects" onClick={createScrollToHandler({ offset: -64 })}>
+              <a href="#projects" onClick={createScrollToHandler()}>
                 Projects
               </a>
             </li>
             <li>
-              <a href="#contact" onClick={createScrollToHandler({ offset: -64 })}>
+              <a href="#contact" onClick={createScrollToHandler()}>
                 Contact
               </a>
             </li>

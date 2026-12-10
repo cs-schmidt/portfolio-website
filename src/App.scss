@@ -37,6 +37,7 @@
     'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
 
   /** Layout */
+  --nav-height: 64px;
 
   @each $name, $layout-config in vars.$layout-config-by-name {
     $min-width: map.get($layout-config, 'min-width');
@@ -58,10 +59,10 @@
     }
   }
 
-  --nav-height: 64px;
-
   /** Style body */
   box-sizing: border-box;
+  scrollbar-gutter: stable;
+  background-color: var(--bg-canvas-color);
 }
 
 :root[data-theme='dark'] {
@@ -81,6 +82,7 @@
   --card-surface-border: 1px solid
     color-mix(in srgb, var(--color-base-70) 70%, transparent);
   --about-headshot-filter: contrast(85%) brightness(75%);
+  --loading-screen-bg-color: var(--color-base-00);
 }
 
 :root[data-theme='light'] {
@@ -100,6 +102,7 @@
   --card-surface-border: 1px solid
     color-mix(in srgb, var(--color-base-10) 70%, transparent);
   --about-headshot-filter: contrast(70%) brightness(120%);
+  --loading-screen-bg-color: var(--color-base-90);
 }
 
 *,
@@ -131,6 +134,16 @@ button {
   border: none;
 }
 
+.loader-fade-exit {
+  opacity: 1;
+}
+
+.loader-fade-exit-active {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2000ms ease-out;
+}
+
 .accent {
   color: var(--accent-color);
 }
@@ -146,136 +159,3 @@ button {
   border: 0;
   clip-path: inset(50%);
 }
-
-// =============================================================================
-
-// @import 'fonts';
-
-// :root {
-//   /* Page-wide variables. */
-//   --page-margin: 16px;
-//   --page-width: auto;
-//   --page-gutter: 16px;
-//   --page-columns: 4;
-
-//   $total-page-margin: calc(2 * var(--page-margin));
-//   $total-page-gutters: calc((var(--page-columns) - 1) * var(--page-gutter));
-//   $total-page-columns: calc(100vw - $total-page-margin - $total-page-gutters);
-
-//   --page-column: calc(#{$total-page-columns} / var(--page-columns));
-
-//   /* Root styles */
-//   box-sizing: border-box;
-// }
-
-// *,
-// *::before,
-// *::after {
-//   box-sizing: inherit;
-//   padding: 0;
-//   margin: 0;
-//   font-family: v.$font-family-main;
-//   line-height: 1.5;
-// }
-
-// body {
-//   background-color: v.$color-main;
-// }
-
-// ul,
-// ol {
-//   list-style: none;
-// }
-
-// button {
-//   background: none;
-//   border: none;
-// }
-
-// .scroll-wrapper {
-//   $scrollbar-width: 11px;
-//   $mask-height: v.$main-nav-height;
-//   $mask-image-content: linear-gradient(
-//     to bottom,
-//     transparent $mask-height,
-//     v.$color-main calc($mask-height + 8px) calc(100vh - $mask-height)
-//   );
-//   $mask-size-content: 100% 100%;
-
-//   mask-image: $mask-image-content;
-//   mask-size: $mask-size-content;
-//   mask-position:
-//     0 0,
-//     100% 0;
-//   mask-repeat: no-repeat, no-repeat;
-// }
-
-// .page-section {
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   min-height: 100dvh;
-//   padding: v.$main-nav-height var(--page-margin) 0;
-// }
-
-// .color-secondary {
-//   color: v.$color-secondary;
-// }
-
-// /*
-//    Small Tablet Styles
-//    ========================================================================== */
-
-// @media (min-width: 600px) {
-//   :root {
-//     --page-columns: 8;
-//     --page-margin: 32px;
-//   }
-// }
-
-// /*
-//    Intermediate "Tablet-Laptop" Styles 1
-//    ========================================================================== */
-
-// @media (min-width: 900px) {
-//   :root {
-//     --page-columns: 12;
-//     --page-width: 840px;
-//     --page-margin: auto;
-//   }
-
-//   .page-section {
-//     padding: v.$main-nav-height 0 0;
-//   }
-// }
-
-// /*
-//    Intermediate "Tablet-Laptop" Styles 2
-//    ========================================================================== */
-
-// @media (min-width: 1240px) {
-//   :root {
-//     --page-width: auto;
-//     --page-margin: 200px;
-//   }
-
-//   .page-section {
-//     padding: v.$main-nav-height var(--page-margin) 0;
-//   }
-// }
-
-// /*
-//    Desktop and Larger Screen Styles
-//    ========================================================================== */
-
-// @media (min-width: 1440px) {
-//   :root {
-//     --page-width: 1040px;
-//     --page-gutters: 24px;
-//     --page-margin: auto;
-//   }
-
-//   .page-section {
-//     padding: v.$main-nav-height 0 0;
-//   }
-// }

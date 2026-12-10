@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import PropTypes from 'prop-types';
 import './styles.scss';
 
@@ -8,7 +9,7 @@ const CHIVO_SUBSET_DATA_URL =
 export default function Logo({ className = '', ...props }) {
   return (
     <svg
-      className={`logo ${className}`.trim()}
+      className={clsx('logo', className)}
       viewBox="0 0 102 34"
       width="102"
       height="34"
@@ -52,8 +53,4 @@ export default function Logo({ className = '', ...props }) {
 
 Logo.propTypes = {
   className: PropTypes.string
-};
-
-Logo.defaultProps = {
-  className: ''
 };

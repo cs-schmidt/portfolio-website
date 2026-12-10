@@ -1,13 +1,16 @@
-// Font imports
+// Font imports (keep at the top)
 import '@fontsource-variable/chivo';
 import '@fontsource-variable/chivo/wght-italic.css';
 import '@fontsource-variable/ibm-plex-sans/wght.css';
 import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
 
+import { initializeApp } from 'firebase/app';
+import { ReactLenis } from 'lenis/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { initializeApp } from 'firebase/app';
+
 import App from './App';
+import ThemeProvider from './context/ThemeProvider';
 
 initializeApp({
   apiKey: 'AIzaSyBjpFFBMc8zu6N7iwm6bYkjLXL2zlCZl18',
@@ -22,6 +25,9 @@ const root = createRoot(document.querySelector('#root'));
 
 root.render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <ReactLenis root />
+      <App />
+    </ThemeProvider>
   </StrictMode>
 );

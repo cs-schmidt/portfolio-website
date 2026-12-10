@@ -1,6 +1,7 @@
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
 import { EffectComposer, Bloom, ChromaticAberration } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
+import PropTypes from 'prop-types';
 import { useRef, useMemo, useEffect, useState } from 'react';
 import { Color, AdditiveBlending, MathUtils } from 'three';
 
@@ -13,9 +14,13 @@ const VERT_OFFSET = 32; // CSS px between the nav / screen bottom and the sphere
 const SPIN_SPEED = 0.018; // rad / second
 const TIME_RATE = 2.5; // shader time units / second
 
-export default function Background() {
+export default function Background({ onLoad = undefined }) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+
+  useEffect(() => {
+    onLoad?.();
+  }, [onLoad]);
 
   return (
     <div className="bg-canvas">
@@ -42,6 +47,10 @@ export default function Background() {
     </div>
   );
 }
+
+Background.propTypes = {
+  onLoad: PropTypes.func
+};
 
 function NoiseSphere() {
   const meshRef = useRef(null);

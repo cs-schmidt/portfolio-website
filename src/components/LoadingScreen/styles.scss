@@ -1,0 +1,15 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--loading-screen-bg-color);
+  opacity: 1;
+  transition: opacity 750ms ease-in;
+
+  &--exiting {
+    opacity: 0;
+  }
+}
