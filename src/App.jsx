@@ -3,6 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 
 import About from './components/About';
 // import Contact from './components/Contact';
+import Footer from './components/Footer';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
@@ -53,8 +54,8 @@ export default function App() {
       <About />
       <Projects />
       {/* <Contact /> */}
+      <Footer />
       <Suspense fallback={null}>
-        {/* TODO: Ensure a native background exists if the background doesn't load. */}
         <Background onLoad={() => setIsBackgroundReady(true)} />
       </Suspense>
     </>

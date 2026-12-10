@@ -83,6 +83,7 @@
     color-mix(in srgb, var(--color-base-70) 70%, transparent);
   --about-headshot-filter: contrast(85%) brightness(75%);
   --loading-screen-bg-color: var(--color-base-00);
+  --footer-bg-color: var(--color-base-15);
 }
 
 :root[data-theme='light'] {
@@ -103,6 +104,7 @@
     color-mix(in srgb, var(--color-base-10) 70%, transparent);
   --about-headshot-filter: contrast(70%) brightness(120%);
   --loading-screen-bg-color: var(--color-base-90);
+  --footer-bg-color: var(--color-base-80);
 }
 
 *,
@@ -132,16 +134,6 @@ p {
 button {
   background: none;
   border: none;
-}
-
-.loader-fade-exit {
-  opacity: 1;
-}
-
-.loader-fade-exit-active {
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 2000ms ease-out;
 }
 
 .accent {
