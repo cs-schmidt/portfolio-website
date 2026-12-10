@@ -84,6 +84,8 @@
   --about-headshot-filter: contrast(85%) brightness(75%);
   --loading-screen-bg-color: var(--color-base-00);
   --footer-bg-color: var(--color-base-15);
+  --input-bg-color: var(--color-base-30);
+  --input-border: 1.5px solid var(--color-base-80);
 }
 
 :root[data-theme='light'] {
@@ -105,6 +107,8 @@
   --about-headshot-filter: contrast(70%) brightness(120%);
   --loading-screen-bg-color: var(--color-base-90);
   --footer-bg-color: var(--color-base-80);
+  --input-bg-color: var(--color-base-60);
+  --input-border: 1px solid var(--color-base-20);
 }
 
 *,

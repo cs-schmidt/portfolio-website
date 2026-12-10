@@ -2,7 +2,7 @@ import { useLenis } from 'lenis/react';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 
 import About from './components/About';
-// import Contact from './components/Contact';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
@@ -53,7 +53,7 @@ export default function App() {
       <Hero />
       <About />
       <Projects />
-      {/* <Contact /> */}
+      <Contact />
       <Footer />
       <Suspense fallback={null}>
         <Background onLoad={() => setIsBackgroundReady(true)} />

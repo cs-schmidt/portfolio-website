@@ -1,0 +1,128 @@
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 48px);
+  padding-top: calc(64px);
+  padding-bottom: 32px;
+  font-size: 16px;
+}
+
+.contact__content {
+  width: 100%;
+  max-width: 716px;
+  padding: 20px;
+  padding-bottom: 40px;
+  margin: 0 var(--grid-margin);
+  color: var(--font-main-color);
+  background-color: var(--card-surface-bg-color);
+  border: var(--card-surface-border);
+  border-radius: 12px;
+}
+
+.contact__heading {
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.contact__heading-icon {
+  font-size: 24px;
+  color: var(--accent-color);
+}
+
+.contact__form-heading {
+  margin-bottom: 32px;
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
+}
+
+.contact__form-body {
+  display: flex;
+  flex-direction: column;
+  row-gap: 24px;
+  align-items: center;
+}
+
+.contact__form-graphic {
+  max-width: 300px;
+  max-height: 380px;
+  border-radius: 8px;
+  transform: scaleX(-1);
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.contact__form-group {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  width: 100%;
+}
+
+.contact__form-group > label {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.contact__form-group > input {
+  padding: 8px;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  background-color: var(--input-bg-color);
+  border: var(--input-border);
+  border-radius: 4px;
+}
+
+.contact__form-group > textarea {
+  height: 150px;
+  padding: 8px;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 500;
+  background-color: var(--input-bg-color);
+  border: var(--input-border);
+  border-radius: 6px;
+}
+
+.contact__form-button {
+  display: flex;
+  column-gap: 12px;
+  align-items: center;
+  width: fit-content;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: black;
+  background-color: var(--accent-color);
+  border-radius: 4px;
+}
+
+@media (width >= 600px) {
+  .contact__form-body {
+    display: flex;
+    flex-direction: row;
+    column-gap: 16px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .contact__form {
+    align-items: center;
+  }
+}
