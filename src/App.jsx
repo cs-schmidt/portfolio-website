@@ -6,7 +6,7 @@ import About from './components/About';
 import Hero from './components/Hero';
 import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
-// import Projects from './components/Projects';
+import Projects from './components/Projects';
 
 import 'lenis/dist/lenis.css';
 import './App.scss';
@@ -51,7 +51,7 @@ export default function App() {
       <Navbar />
       <Hero />
       <About />
-      {/* <Projects /> */}
+      <Projects />
       {/* <Contact /> */}
       <Suspense fallback={null}>
         {/* TODO: Ensure a native background exists if the background doesn't load. */}

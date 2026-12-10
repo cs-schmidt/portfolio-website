@@ -1,6 +1,7 @@
 import {
   SiHtml5,
   SiCss,
+  SiSass,
   SiJavascript,
   SiTypescript,
   SiNodedotjs,
@@ -35,6 +36,7 @@ import './styles.scss';
 const SKILLS = [
   { name: 'HTML5', Icon: SiHtml5 },
   { name: 'CSS', Icon: SiCss },
+  { name: 'SASS', Icon: SiSass },
   { name: 'JavaScript', Icon: SiJavascript },
   { name: 'TypeScript', Icon: SiTypescript },
   { name: 'Node.js', Icon: SiNodedotjs },
