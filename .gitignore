@@ -1,3 +1,6 @@
+# Environment and secrets
+.env
+
 # Dependencies
 node_modules/
 

@@ -33,6 +33,7 @@
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^6.7.2",
     "cssnano": "^9.9.0",
+    "dotenv-webpack": "^10.0.0",
     "eslint": "^9.39.5",
     "eslint-config-airbnb-extended": "^3.3.0",
     "eslint-config-prettier": "^10.1.9",

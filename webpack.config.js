@@ -2,6 +2,7 @@ import path from 'node:path';
 
 import ReactRefreshPlugin from '@pmmmwh/react-refresh-webpack-plugin';
 import CopyPlugin from 'copy-webpack-plugin';
+import Dotenv from 'dotenv-webpack';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import ProgressBarPlugin from 'progress-bar-webpack-plugin';
@@ -96,6 +97,7 @@ export default (_, { mode }) => {
       ]
     },
     plugins: [
+      new Dotenv(),
       // Defines compile-time replacements for variables.
       new webpack.DefinePlugin({
         'process.env.NODE_ENV': JSON.stringify(mode)
