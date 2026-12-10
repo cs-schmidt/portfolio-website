@@ -77,6 +77,12 @@ export default defineConfig([
     files: [lintingTargets.sourceJsx],
     extends: [jsxOnlyConfig],
     rules: {
+      'jsx-a11y/label-has-associated-control': [
+        'error',
+        {
+          assert: 'either'
+        }
+      ],
       'react/no-unknown-property': ['off'],
       'react/require-default-props': ['error', { functions: 'defaultArguments' }]
     }
